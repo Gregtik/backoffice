@@ -53,6 +53,7 @@ export default function App() {
     string | null
   >(null);
   const [selectedSaleId, setSelectedSaleId] = useState<string | null>(null);
+  const [selectedSaleInitialTab, setSelectedSaleInitialTab] = useState<'overview' | 'order' | 'customer'>('overview');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const [currentWorkspace, setCurrentWorkspace] =
     useState<Workspace>(WORKSPACES[0]);
@@ -71,6 +72,13 @@ export default function App() {
 
   const handleSelectSale = (saleId: string) => {
     setSelectedSaleId(saleId);
+    setSelectedSaleInitialTab('overview');
+    setCurrentView("sales-sales");
+  };
+
+  const handleSelectOrder = (orderId: string) => {
+    setSelectedSaleId(orderId);
+    setSelectedSaleInitialTab('order');
     setCurrentView("sales-sales");
   };
 
@@ -143,13 +151,14 @@ export default function App() {
       case "pricing-promo":
         return <PricingPromo />;
       case "sales-orders":
-        return <Orders onSelectOrder={handleSelectSale} />;
+        return <Orders onSelectOrder={handleSelectOrder} />;
       case "sales-sales":
         return selectedSaleId ? (
           <SaleDetail
             saleId={selectedSaleId}
             onBack={handleBackToSales}
             onNavigateToCustomer={handleNavigateToCustomerFromSale}
+            initialTab={selectedSaleInitialTab}
           />
         ) : (
           <Sales onSelectSale={handleSelectSale} />

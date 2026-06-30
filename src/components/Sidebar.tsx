@@ -197,7 +197,7 @@ export function Sidebar({
                 }}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                   isActive && !hasChildren
-                    ? "bg-gray-900 text-white"
+                    ? "bg-primary text-white"
                     : "text-gray-600 hover:bg-gray-100"
                 }`}
               >
@@ -224,7 +224,7 @@ export function Sidebar({
                         onClick={() => onNavigate(child.id)}
                         className={`w-full flex items-center gap-3 px-4 py-2 rounded-lg text-sm transition-colors ${
                           isChildActive
-                            ? "bg-gray-900 text-white"
+                            ? "bg-primary text-white"
                             : "text-gray-600 hover:bg-gray-100"
                         }`}
                       >
